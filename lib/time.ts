@@ -1,0 +1,187 @@
+export const CAIRO = "Africa/Cairo";
+
+const TARGET = { year: 2027, month: 6, day: 1, hour: 0, minute: 0, second: 0 };
+
+const EASTERN = "٠١٢٣٤٥٦٧٨٩";
+
+export type ClockStatus = "loading" | "running" | "done" | "error";
+
+export type Remaining = {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  done: boolean;
+};
+
+type UnitForms = {
+  one: string;
+  two: string;
+  few: string;
+  many: string;
+};
+
+const DAY: UnitForms = { one: "يوم", two: "يومين", few: "أيام", many: "يوم" };
+const HOUR: UnitForms = { one: "ساعة", two: "ساعتين", few: "ساعات", many: "ساعة" };
+const MINUTE: UnitForms = { one: "دقيقة", two: "دقيقتين", few: "دقايق", many: "دقيقة" };
+const SECOND: UnitForms = { one: "ثانية", two: "ثانيتين", few: "ثواني", many: "ثانية" };
+
+export const SEASON_MONTHS = [
+  "ديسمبر ٢٠٢٦",
+  "يناير ٢٠٢٧",
+  "فبراير ٢٠٢٧",
+  "مارس ٢٠٢٧",
+  "أبريل ٢٠٢٧",
+  "مايو ٢٠٢٧",
+] as const;
+
+export const RELEASE_DATE_AR = "١ يونيو ٢٠٢٧";
+export const RELEASE_DATE_EN = "1 June 2027";
+
+export const SENTENCE_AR = "يوم ما أخلّص الخدمة. والحياة اللي بعدها.";
+export const SENTENCE_EN = "The day I finish service. And the life after it.";
+
+export const DONE_AR = "١ يونيو ٢٠٢٧. الخدمة خلصت.";
+export const DONE_EN = "1 June 2027. Service is finished.";
+
+function cairoOffsetMs(utc: number): number {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: CAIRO,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).formatToParts(new Date(utc));
+  const pick = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((part) => part.type === type)?.value);
+  const asUtc = Date.UTC(
+    pick("year"),
+    pick("month") - 1,
+    pick("day"),
+    pick("hour"),
+    pick("minute"),
+    pick("second"),
+  );
+  return asUtc - utc;
+}
+
+export function zonedStartUtc(
+  year: number,
+  month: number,
+  day: number,
+  hour = 0,
+  minute = 0,
+  second = 0,
+): number | null {
+  const expected = Date.UTC(year, month - 1, day, hour, minute, second);
+  let utc = expected;
+  try {
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      utc = expected - cairoOffsetMs(utc);
+    }
+    const wall = utc + cairoOffsetMs(utc);
+    if (Math.abs(wall - expected) > 1500) return null;
+    return utc;
+  } catch {
+    return null;
+  }
+}
+
+export const TARGET_UTC = zonedStartUtc(
+  TARGET.year,
+  TARGET.month,
+  TARGET.day,
+  TARGET.hour,
+  TARGET.minute,
+  TARGET.second,
+);
+
+export function remaining(nowMs: number, targetMs: number): Remaining {
+  const delta = Math.max(0, targetMs - nowMs);
+  const total = Math.floor(delta / 1000);
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+    done: targetMs <= nowMs,
+  };
+}
+
+export function arabicUnit(count: number, forms: UnitForms): string {
+  if (count === 0) return forms.few;
+  if (count === 1) return forms.one;
+  if (count === 2) return forms.two;
+  if (count >= 3 && count <= 10) return forms.few;
+  return forms.many;
+}
+
+export function englishUnit(count: number, one: string, many: string): string {
+  return count === 1 ? one : many;
+}
+
+export function dayLabel(count: number): string {
+  return arabicUnit(count, DAY);
+}
+
+export function hourLabel(count: number): string {
+  return arabicUnit(count, HOUR);
+}
+
+export function minuteLabel(count: number): string {
+  return arabicUnit(count, MINUTE);
+}
+
+export function secondLabel(count: number): string {
+  return arabicUnit(count, SECOND);
+}
+
+export function dayLabelEn(count: number): string {
+  return englishUnit(count, "day", "days");
+}
+
+export function hourLabelEn(count: number): string {
+  return englishUnit(count, "hour", "hours");
+}
+
+export function minuteLabelEn(count: number): string {
+  return englishUnit(count, "minute", "minutes");
+}
+
+export function secondLabelEn(count: number): string {
+  return englishUnit(count, "second", "seconds");
+}
+
+export function toEasternDigits(value: string): string {
+  return value.replace(/\d/g, (digit) => EASTERN[Number(digit)] ?? digit);
+}
+
+export function cairoDateline(now: Date): { ar: string; en: string } | null {
+  try {
+    const ar = new Intl.DateTimeFormat("ar-EG-u-nu-arab", {
+      timeZone: CAIRO,
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(now);
+    const en = new Intl.DateTimeFormat("en-GB", {
+      timeZone: CAIRO,
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(now);
+    return { ar: `القاهرة · ${ar}`, en: `Cairo · ${en}` };
+  } catch {
+    return null;
+  }
+}
+
+export function announcement(left: Remaining): string {
+  if (left.done) {
+    return `${DONE_AR} ${DONE_EN}`;
+  }
+  return `فاضل ${left.days} ${dayLabel(left.days)} و${left.hours} ${hourLabel(left.hours)} و${left.minutes} ${minuteLabel(left.minutes)} و${left.seconds} ${secondLabel(left.seconds)}. ${left.days} ${dayLabelEn(left.days)}, ${left.hours} ${hourLabelEn(left.hours)}, ${left.minutes} ${minuteLabelEn(left.minutes)}, ${left.seconds} ${secondLabelEn(left.seconds)} until ${RELEASE_DATE_EN}.`;
+}

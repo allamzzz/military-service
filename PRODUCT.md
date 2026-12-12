@@ -1,0 +1,51 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Open. Not chosen yet. The page is one personal surface, so the stack can stay light when building starts.
+
+## Users
+
+One person: the owner, checking alone. He opens the page to see how long remains until he finishes military service. He does not send it to family or friends.
+
+## Product Purpose
+
+A private landing page whose job is a live countdown to 1 June 2027, the day he finishes military service. Success is knowing, in one glance, the days, hours, minutes, and seconds left, and reading one sentence about that ending and the life after it.
+
+## Positioning
+
+The date is his own discharge, fixed as 1 June 2027 (written by him as 1/6/2027). A generic countdown cannot claim that day or that sentence. The page is bilingual, Arabic and English, read by the same person.
+
+## Operating Context
+
+He opens it on his own phone or laptop, whenever he wants the wait to become a number. There is no account, no sharing flow, and no audience besides him.
+
+## Capabilities and Constraints
+
+- Countdown target: 1 June 2027, local to Africa/Cairo.
+- Units shown: days, hours, minutes, seconds, updating live.
+- Copy: one sentence about finishing service and what comes after, in Arabic and English. His name is not shown.
+- No military insignia, flags, ranks, or unit marks. The subject is the date and the wait, not the institution.
+- No login, no database, no sharing tools.
+
+## Brand Commitments
+
+Voice is direct and personal, Arabic first with English beside it. The countdown is the foundation. The sentence about release sits around it, and does not replace it.
+
+## Evidence on Hand
+
+The only confirmed fact is the date: 1 June 2027. There is no name, photo, unit, or written sentence yet. Future work must not invent a personal name, a unit, or a discharge document.
+
+## Product Principles
+
+- The number is the page. Hierarchy starts with time remaining.
+- The sentence names the ending and the life after, in both languages.
+- The page is private. It does not perform for a crowd.
+- The date stays exact. Cairo local time, 1 June 2027.
+- Institutional military symbols stay off the page.
