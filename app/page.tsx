@@ -1,5 +1,5 @@
-import { NightClock } from "@/components/night-clock";
+import { AllRooms } from "@/components/all-rooms";
 
 export default function Home() {
-  return <NightClock />;
+  return <AllRooms />;
 }
