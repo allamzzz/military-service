@@ -1,0 +1,4 @@
+# The countdown is published by .github/workflows/pages.yml.
+# This unknown theme makes GitHub's automatic Jekyll build fail
+# so it cannot replace that page.
+theme: military-service-countdown-not-jekyll
