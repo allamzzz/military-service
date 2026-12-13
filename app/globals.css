@@ -16,12 +16,14 @@ html {
   background: var(--cloth);
   color-scheme: dark;
   scrollbar-color: #2a3238 var(--cloth);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-arabic), "Noto Sans Arabic", sans-serif;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -53,31 +55,61 @@ p {
 .cloth {
   position: relative;
   min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
-  padding: 1.4rem 1rem 1.8rem;
+  padding:
+    max(0.85rem, env(safe-area-inset-top))
+    max(0.75rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
   background-color: var(--cloth);
   background-image: url("/air-cloth.png");
-  background-size: 520px 520px;
+  background-size: clamp(240px, 72vw, 520px);
 }
 
 .center {
+  container-type: inline-size;
   position: relative;
   z-index: 1;
-  width: min(100%, 40rem);
+  width: min(100%, 42rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 1.6rem 1rem 1.3rem;
+  padding: clamp(1.05rem, 4vw, 1.8rem) clamp(0.7rem, 3vw, 1.35rem) clamp(0.9rem, 3vw, 1.35rem);
   background: var(--panel);
   box-shadow: 0 16px 28px rgba(16, 18, 20, 0.28);
 }
 
-.days {
+.end {
+  color: var(--ink-dim);
+  font-size: clamp(0.78rem, 3cqi, 0.88rem);
+  font-weight: 700;
+}
+
+.end-date {
+  margin-top: 0.12rem;
   color: var(--ink);
-  font-size: clamp(4.2rem, 16vw, 6.5rem);
+  font-size: clamp(1.15rem, 4.5cqi, 1.45rem);
+  font-weight: 700;
+}
+
+.end-date time {
+  unicode-bidi: isolate;
+}
+
+.end-en {
+  margin-top: 0.08rem;
+  color: var(--ink-dim);
+  font-size: clamp(0.75rem, 2.8cqi, 0.85rem);
+}
+
+.days {
+  margin-top: 0.7rem;
+  color: var(--ink);
+  font-size: clamp(3.4rem, 22cqi, 6.5rem);
   font-weight: 700;
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -95,7 +127,8 @@ p {
   display: flex;
   direction: ltr;
   justify-content: center;
-  gap: 1.1rem;
+  gap: clamp(0.55rem, 4cqi, 1.35rem);
+  width: min(100%, 16rem);
   margin-top: 0.9rem;
   color: var(--ink-dim);
   font-variant-numeric: tabular-nums;
@@ -103,35 +136,49 @@ p {
 
 .hms span {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: center;
   gap: 0.1rem;
-  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  min-width: 0;
+  font-size: clamp(1.2rem, 7cqi, 1.8rem);
   font-weight: 700;
 }
 
 .hms small {
-  font-size: 0.82rem;
+  font-size: clamp(0.72rem, 3.2cqi, 0.82rem);
   font-weight: 600;
 }
 
 .months {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.4rem;
-  width: min(100%, 34rem);
+  width: 100%;
   margin: 1.15rem 0 0;
   padding: 0;
   list-style: none;
 }
 
+@container (min-width: 36rem) {
+  .months {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .months li {
+    flex: 1 1 5.2rem;
+    max-width: 7.2rem;
+  }
+}
+
 .months li {
-  min-width: 4.6rem;
-  padding: 0.38rem 0.55rem;
+  min-width: 0;
+  padding: 0.42rem 0.35rem;
   color: var(--ink);
   background: var(--chip);
-  font-size: 0.95rem;
+  font-size: clamp(0.82rem, 3.4cqi, 0.95rem);
   font-weight: 700;
 }
 
@@ -142,13 +189,57 @@ p {
 
 .near {
   margin-top: 0.95rem;
+  max-width: 22rem;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 3.6cqi, 1rem);
   font-weight: 700;
+  text-wrap: balance;
 }
 
 .near-en {
   margin-top: 0.12rem;
+  max-width: 22rem;
   color: var(--ink-dim);
-  font-size: 0.85rem;
+  font-size: clamp(0.78rem, 3cqi, 0.85rem);
+  text-wrap: balance;
+}
+
+@media (max-height: 520px) {
+  .cloth {
+    align-items: safe center;
+    padding-block: 0.35rem;
+  }
+
+  .center {
+    padding-block: 0.45rem;
+  }
+
+  .end-date {
+    margin-top: 0;
+    font-size: 1rem;
+  }
+
+  .days {
+    margin-top: 0.25rem;
+    font-size: 2.5rem;
+  }
+
+  .day-word {
+    margin-top: 0;
+    font-size: 1.05rem;
+  }
+
+  .hms,
+  .months,
+  .near {
+    margin-top: 0.28rem;
+  }
+
+  .hms span {
+    font-size: 1.05rem;
+  }
+
+  .months li {
+    padding-block: 0.28rem;
+  }
 }

@@ -10,6 +10,7 @@ import {
   minuteLabel,
   monthsLeft,
   remaining,
+  serviceEnd,
   secondLabel,
   tickProgress,
 } from "./time.ts";
@@ -34,6 +35,14 @@ test("target is the first moment of 1 June 2027 in Cairo", () => {
   assert.equal(pick("hour"), "00");
   assert.equal(pick("minute"), "00");
   assert.equal(pick("second"), "00");
+});
+
+test("service end is 1 June 2027", () => {
+  assert.deepEqual(serviceEnd(), {
+    iso: "2027-06-01",
+    ar: "١ يونيو ٢٠٢٧",
+    en: "1 June 2027",
+  });
 });
 
 test("remaining splits days, hours, minutes, and seconds", () => {

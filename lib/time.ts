@@ -201,6 +201,33 @@ const MONTH_AR = [
   "ديسمبر",
 ] as const;
 
+const MONTH_EN = [
+  "",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+
+export function serviceEnd(): { iso: string; ar: string; en: string } {
+  const month = MONTH_AR[TARGET.month] ?? "";
+  const monthEn = MONTH_EN[TARGET.month] ?? "";
+  const iso = `${TARGET.year}-${String(TARGET.month).padStart(2, "0")}-${String(TARGET.day).padStart(2, "0")}`;
+  return {
+    iso,
+    ar: `${toEasternDigits(String(TARGET.day))} ${month} ${toEasternDigits(String(TARGET.year))}`,
+    en: `${TARGET.day} ${monthEn} ${TARGET.year}`,
+  };
+}
+
 export type MonthMark = {
   key: string;
   name: string;

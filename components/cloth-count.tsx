@@ -9,6 +9,7 @@ import {
   minuteLabel,
   monthsLeft,
   secondLabel,
+  serviceEnd,
 } from "@/lib/time";
 import { useClock } from "@/lib/use-clock";
 
@@ -43,6 +44,7 @@ export function ClothCount() {
   const minutes = pending ? "…" : String(left.minutes).padStart(2, "0");
   const seconds = pending ? "…" : String(left.seconds).padStart(2, "0");
   const months = monthsLeft(clock.wall);
+  const end = serviceEnd();
 
   return (
     <main className="cloth">
@@ -50,6 +52,13 @@ export function ClothCount() {
         {clock.spoken}
       </p>
       <div className="center">
+        <p className="end">انتهاء الخدمة</p>
+        <p className="end-date">
+          <time dateTime={end.iso}>{end.ar}</time>
+        </p>
+        <p className="end-en" lang="en" dir="ltr">
+          {end.en}
+        </p>
         <p className="days" dir="ltr">
           {days}
         </p>
