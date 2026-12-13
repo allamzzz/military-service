@@ -1,10 +1,11 @@
 :root {
-  --sand: #d4c4b0;
-  --ink: #3c2a20;
-  --ink-dim: #5c4034;
-  --khaki: #b7ae86;
-  --stain: #6e4636;
-  --focus: #3c2a20;
+  --cloth: #7e8380;
+  --ink: #f3f1ea;
+  --ink-dim: #d5d2c8;
+  --panel: rgba(28, 34, 38, 0.78);
+  --chip: #2a3238;
+  --now: #c4bba8;
+  --focus: #f3f1ea;
 }
 
 * {
@@ -12,9 +13,9 @@
 }
 
 html {
-  background: var(--sand);
-  color-scheme: light;
-  scrollbar-color: var(--stain) var(--sand);
+  background: var(--cloth);
+  color-scheme: dark;
+  scrollbar-color: #2a3238 var(--cloth);
 }
 
 body {
@@ -24,8 +25,8 @@ body {
 }
 
 ::selection {
-  background: var(--stain);
-  color: #f4eadc;
+  background: var(--now);
+  color: #1c2226;
 }
 
 :focus-visible {
@@ -56,9 +57,9 @@ p {
   align-items: center;
   justify-content: center;
   padding: 1.4rem 1rem 1.8rem;
-  background-color: var(--sand);
-  background-image: url("/m2011.svg");
-  background-size: 720px 480px;
+  background-color: var(--cloth);
+  background-image: url("/air-cloth.png");
+  background-size: 520px 520px;
 }
 
 .center {
@@ -70,8 +71,8 @@ p {
   align-items: center;
   text-align: center;
   padding: 1.6rem 1rem 1.3rem;
-  background: rgba(212, 196, 176, 0.92);
-  box-shadow: 0 16px 28px rgba(60, 42, 32, 0.16);
+  background: var(--panel);
+  box-shadow: 0 16px 28px rgba(16, 18, 20, 0.28);
 }
 
 .days {
@@ -128,15 +129,15 @@ p {
 .months li {
   min-width: 4.6rem;
   padding: 0.38rem 0.55rem;
-  color: #f4eadc;
-  background: var(--stain);
+  color: var(--ink);
+  background: var(--chip);
   font-size: 0.95rem;
   font-weight: 700;
 }
 
 .months .is-now {
-  color: #f4eadc;
-  background: var(--ink);
+  color: #1c2226;
+  background: var(--now);
 }
 
 .near {
