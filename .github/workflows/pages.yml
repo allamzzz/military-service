@@ -1,4 +1,5 @@
 name: Deploy page
+# Publishes the static countdown. Leave the Pages source on GitHub Actions.
 
 on:
   push:
