@@ -185,6 +185,54 @@ export function cairoDateline(now: Date): { ar: string; en: string } | null {
   }
 }
 
+const MONTH_AR = [
+  "",
+  "يناير",
+  "فبراير",
+  "مارس",
+  "أبريل",
+  "مايو",
+  "يونيو",
+  "يوليو",
+  "أغسطس",
+  "سبتمبر",
+  "أكتوبر",
+  "نوفمبر",
+  "ديسمبر",
+] as const;
+
+export type MonthMark = {
+  key: string;
+  name: string;
+  current: boolean;
+};
+
+export function monthsLeft(wall: CairoWall | null): MonthMark[] {
+  if (!wall) return [];
+  const endYear = TARGET.year;
+  const endMonth = TARGET.month;
+  if (wall.year > endYear || (wall.year === endYear && wall.month >= endMonth)) return [];
+  const marks: MonthMark[] = [];
+  let year = wall.year;
+  let month = wall.month;
+  while (year < endYear || (year === endYear && month < endMonth)) {
+    const name = MONTH_AR[month];
+    if (!name) break;
+    marks.push({
+      key: `${year}-${month}`,
+      name,
+      current: year === wall.year && month === wall.month,
+    });
+    month += 1;
+    if (month > 12) {
+      month = 1;
+      year += 1;
+    }
+    if (marks.length > 18) break;
+  }
+  return marks;
+}
+
 export type CairoWall = { year: number; month: number; day: number };
 
 export function cairoWall(now: Date): CairoWall | null {

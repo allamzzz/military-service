@@ -8,6 +8,7 @@ import {
   dayLabel,
   hourLabel,
   minuteLabel,
+  monthsLeft,
   remaining,
   secondLabel,
   tickProgress,
@@ -67,6 +68,21 @@ test("tick progress fills the current second and the current minute", () => {
   assert.equal(at.second, 0.5);
   assert.ok(Math.abs(at.minute - 2.5 / 60) < 1e-9);
   assert.deepEqual(tickProgress(target, target), { second: 1, minute: 1 });
+});
+
+test("months left run from the current Cairo month through May 2027", () => {
+  const december = monthsLeft({ year: 2026, month: 12, day: 13 });
+  assert.deepEqual(
+    december.map((month) => month.name),
+    ["ديسمبر", "يناير", "فبراير", "مارس", "أبريل", "مايو"],
+  );
+  assert.equal(december[0]?.current, true);
+  assert.equal(december[1]?.current, false);
+  assert.deepEqual(
+    monthsLeft({ year: 2027, month: 3, day: 2 }).map((month) => month.name),
+    ["مارس", "أبريل", "مايو"],
+  );
+  assert.deepEqual(monthsLeft({ year: 2027, month: 6, day: 1 }), []);
 });
 
 test("announcement names the date when the count is finished", () => {

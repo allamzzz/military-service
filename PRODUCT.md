@@ -30,7 +30,7 @@ He opens it on his own phone or laptop, whenever he wants the wait to become a n
 
 - Countdown target: 1 June 2027, local to Africa/Cairo.
 - Units shown: days, hours, minutes, seconds, updating live.
-- Copy: the hardship is still on him, and getting out is close. He can switch among four sentences. The default is "لسه في الشدة. بس خلاص قربت أطلع." His name is not shown.
+- Copy: one short line, "خلاص قربت." The months still left are named under the count. His name is not shown. No insignia, rank, or unit mark. The ground is a cloth camouflage.
 - No military insignia, flags, ranks, or unit marks. The subject is the date and the wait, not the institution.
 - No login, no database, no sharing tools.
 
@@ -45,7 +45,7 @@ The confirmed date is 1 June 2027. The sentences are his own wording: the hardsh
 ## Product Principles
 
 - The number is the page. Hierarchy starts with time remaining.
-- The sentence names the hardship and how close getting out is, in both languages.
+- One short line says the end is close, in Arabic with English under it.
 - The page is private. It does not perform for a crowd.
 - The date stays exact. Cairo local time, 1 June 2027.
 - Institutional military symbols stay off the page.

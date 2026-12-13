@@ -1,5 +1,5 @@
-import { AllRooms } from "@/components/all-rooms";
+import { ClothCount } from "@/components/cloth-count";
 
 export default function Home() {
-  return <AllRooms />;
+  return <ClothCount />;
 }
