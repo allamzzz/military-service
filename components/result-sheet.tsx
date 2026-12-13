@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { chooseLine, LINES, lineById, readLine, subscribeLine } from "@/lib/lines";
 import {
   DONE_AR,
   DONE_EN,
   RELEASE_DATE_AR,
   RELEASE_DATE_EN,
   SEASON_MONTHS,
-  SENTENCE_AR,
-  SENTENCE_EN,
   TARGET_UTC,
   announcement,
   cairoDateline,
@@ -63,6 +62,8 @@ function readClock(): Omit<Clock, "spoken"> & { spoken: string } {
 }
 
 export function ResultSheet() {
+  const lineId = useSyncExternalStore(subscribeLine, readLine, () => "after" as const);
+
   const [clock, setClock] = useState<Clock>({
     status: "loading",
     left: null,
@@ -86,7 +87,7 @@ export function ResultSheet() {
   const left = clock.left ?? EMPTY;
   const pending = clock.status === "loading" || clock.status === "error";
   const finished = clock.status === "done";
-  const nextSecond = (left.seconds + 1) % 60;
+  const line = lineById(lineId);
 
   return (
     <main className="sheet">
@@ -131,7 +132,6 @@ export function ResultSheet() {
           quiet={finished}
           ar={secondLabel(left.seconds)}
           en={secondLabelEn(left.seconds)}
-          preview={pending || finished ? null : nextSecond}
         />
       </section>
 
@@ -142,15 +142,33 @@ export function ResultSheet() {
           ? "الساعة على الجهاز مش قادرة تتقرأ. حدّث الصفحة."
           : finished
             ? DONE_AR
-            : SENTENCE_AR}
+            : line.ar}
       </h1>
       <p className="sentence-en" lang="en">
         {clock.status === "error"
           ? "This device's clock can't be read. Refresh the page."
           : finished
             ? DONE_EN
-            : SENTENCE_EN}
+            : line.en}
       </p>
+
+      {finished || clock.status === "error" ? null : (
+        <fieldset className="lines">
+          <legend>اختار الجملة</legend>
+          <div className="line-list">
+            {LINES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={line.id === item.id}
+                onClick={() => chooseLine(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       <div className="rule" />
 
@@ -189,27 +207,23 @@ function Figure({
   quiet,
   ar,
   en,
-  preview,
 }: {
   value: number;
   pending: boolean;
   quiet: boolean;
   ar: string;
   en: string;
-  preview?: number | null;
 }) {
+  const text = pending ? "000" : String(value);
   return (
     <div className="cell">
-      <span className="preview" aria-hidden="true">
-        {preview === null || preview === undefined ? "" : preview}
-      </span>
       <div className="figure-row">
-        <span
-          key={pending ? "pending" : value}
-          className={pending ? "figure pending" : quiet ? "figure quiet imprint" : "figure imprint"}
-          aria-hidden={pending}
-        >
-          {pending ? "000" : value}
+        <span className={pending ? "figure pending" : quiet ? "figure quiet" : "figure"} aria-hidden={pending}>
+          {text.split("").map((digit, index) => (
+            <span key={`${text.length - index}-${digit}`} className="flap">
+              {digit}
+            </span>
+          ))}
         </span>
         <span className="unit-ar">{pending ? "…" : ar}</span>
       </div>

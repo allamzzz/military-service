@@ -19,17 +19,28 @@
 
 html {
   color-scheme: light;
-  background: var(--paper);
-  scrollbar-color: var(--ink) var(--paper);
+  background: #120f0c;
+  scrollbar-color: #e6dcc8 #120f0c;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--paper);
-  background-image: url("/paper.svg");
+  background-color: #120f0c;
+  background-image: radial-gradient(ellipse at 50% 12%, #4a3b2e 0%, #120f0c 62%);
   color: var(--ink);
   font-family: var(--font-arabic), "Noto Sans Arabic", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -8vh 0 auto;
+  z-index: 0;
+  height: 46vh;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(236, 196, 132, 0.28), transparent 70%);
+  animation: lamp 16s ease-in-out infinite alternate;
 }
 
 ::selection {
@@ -44,11 +55,15 @@ body {
 
 .sheet {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: safe center;
-  min-height: 100vh;
-  padding: clamp(1.5rem, 5vw, 3.75rem) clamp(1rem, 4vw, 3.5rem) 2.75rem;
+  z-index: 1;
+  width: min(1080px, calc(100% - 1.25rem));
+  margin: clamp(0.85rem, 3vh, 2.4rem) auto;
+  padding: clamp(1.35rem, 4vw, 3rem) clamp(1rem, 3vw, 2.6rem) 2.2rem;
+  background-color: var(--paper);
+  background-image: url("/paper.svg");
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 230, 0.5),
+    0 22px 46px rgba(0, 0, 0, 0.46);
 }
 
 .sr-only,
@@ -125,6 +140,8 @@ body {
 }
 
 .figure {
+  display: inline-flex;
+  perspective: 700px;
   font-family: var(--font-figures), "Barlow Condensed", sans-serif;
   font-size: clamp(2.6rem, 9vw, 6rem);
   font-weight: 700;
@@ -134,31 +151,18 @@ body {
   color: var(--red);
 }
 
+.flap {
+  display: inline-block;
+  transform-origin: center top;
+  animation: flap 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .figure.quiet {
   color: var(--ink);
 }
 
 .figure.pending {
   color: transparent;
-}
-
-.imprint {
-  animation: imprint 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.preview {
-  display: block;
-  height: 1rem;
-  margin-bottom: 0.2rem;
-  font-family: var(--font-figures), "Barlow Condensed", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  line-height: 1rem;
-  color: var(--ink);
-  text-align: center;
-  opacity: 0.45;
 }
 
 .unit-ar {
@@ -250,8 +254,42 @@ body {
   letter-spacing: 0;
 }
 
+.lines {
+  max-width: 42rem;
+  margin: 1.15rem auto 0;
+  border: 1px solid var(--ink);
+  padding: 0.35rem 0.85rem 0.9rem;
+}
+
+.lines legend {
+  padding: 0 0.4rem;
+  font-weight: 700;
+}
+
+.line-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.line-list button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+
+.line-list button[aria-pressed="true"] {
+  border-color: var(--red);
+  color: var(--red);
+}
+
 .colophon {
-  margin-top: 1.75rem;
+  margin-top: 1.35rem;
   text-align: center;
 }
 
@@ -277,8 +315,8 @@ body {
 
 @media (max-width: 720px) {
   .sheet {
-    justify-content: flex-start;
-    padding: 1.15rem 0.85rem 1.5rem;
+    width: calc(100% - 0.8rem);
+    padding: 1.15rem 0.75rem 1.35rem;
   }
 
   .rule {
@@ -316,21 +354,34 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .imprint {
+  .flap,
+  body::before {
     animation: none;
-  }
-
-  .preview {
-    display: none;
   }
 }
 
-@keyframes imprint {
+@keyframes flap {
+  0% {
+    transform: rotateX(-72deg);
+  }
+
+  70% {
+    transform: rotateX(6deg);
+  }
+
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes lamp {
   from {
-    clip-path: inset(0 0 12% 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
   }
 
   to {
-    clip-path: inset(0);
+    transform: translate3d(0, 3vh, 0);
+    opacity: 1;
   }
 }
