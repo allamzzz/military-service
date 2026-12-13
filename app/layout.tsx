@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Barlow_Condensed, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
+import "./templates.css";
 
 const figures = Barlow_Condensed({
   subsets: ["latin"],
@@ -21,13 +22,12 @@ const story = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "١ يونيو ٢٠٢٧",
-  description:
-    "عدّاد ليوم ما تخلّص الخدمة. يوم ما أخلّص الخدمة. والحياة اللي بعدها.",
+  title: "فاضل على نهاية الخدمة",
+  description: "عدّاد بتوقيت القاهرة لحد ١ يونيو ٢٠٢٧، يوم نهاية الخدمة. تلتاشر شكل للصفحة، والجملة تقدر تختارها.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e6dcc8",
+  themeColor: "#100e0c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

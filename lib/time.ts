@@ -38,11 +38,17 @@ export const SEASON_MONTHS = [
 export const RELEASE_DATE_AR = "١ يونيو ٢٠٢٧";
 export const RELEASE_DATE_EN = "1 June 2027";
 
-export const SENTENCE_AR = "يوم ما أخلّص الخدمة. والحياة اللي بعدها.";
-export const SENTENCE_EN = "The day I finish service. And the life after it.";
+export const HEAD_AR = "فاضل على نهاية الخدمة";
+export const HEAD_EN = "Time left until service ends";
+
+export const HEAD_DONE_AR = "الخدمة خلصت";
+export const HEAD_DONE_EN = "Service is finished.";
 
 export const DONE_AR = "١ يونيو ٢٠٢٧. الخدمة خلصت.";
 export const DONE_EN = "1 June 2027. Service is finished.";
+
+export const CLOCK_ERROR_AR = "الساعة على الجهاز مش قادرة تتقرأ. حدّث الصفحة.";
+export const CLOCK_ERROR_EN = "This device's clock can't be read. Refresh the page.";
 
 function cairoOffsetMs(utc: number): number {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -177,6 +183,37 @@ export function cairoDateline(now: Date): { ar: string; en: string } | null {
   } catch {
     return null;
   }
+}
+
+export type CairoWall = { year: number; month: number; day: number };
+
+export function cairoWall(now: Date): CairoWall | null {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: CAIRO,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(now);
+    const pick = (type: Intl.DateTimeFormatPartTypes) =>
+      Number(parts.find((part) => part.type === type)?.value);
+    const year = pick("year");
+    const month = pick("month");
+    const day = pick("day");
+    if (!year || !month || !day) return null;
+    return { year, month, day };
+  } catch {
+    return null;
+  }
+}
+
+export function tickProgress(nowMs: number, targetMs: number): { second: number; minute: number } {
+  if (targetMs <= nowMs) return { second: 1, minute: 1 };
+  const delta = targetMs - nowMs;
+  const into = delta % 1000;
+  const second = (1000 - into) / 1000;
+  const seconds = Math.floor(delta / 1000) % 60;
+  return { second, minute: (seconds + second) / 60 };
 }
 
 export function announcement(left: Remaining): string {

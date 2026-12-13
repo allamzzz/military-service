@@ -10,6 +10,7 @@ import {
   minuteLabel,
   remaining,
   secondLabel,
+  tickProgress,
 } from "./time.ts";
 
 test("target is the first moment of 1 June 2027 in Cairo", () => {
@@ -58,6 +59,14 @@ test("arabic units follow the count", () => {
   assert.equal(minuteLabel(48), "دقيقة");
   assert.equal(secondLabel(17), "ثانية");
   assert.equal(arabicUnit(2, { one: "a", two: "b", few: "c", many: "d" }), "b");
+});
+
+test("tick progress fills the current second and the current minute", () => {
+  const target = 10_000;
+  const at = tickProgress(target - 2500, target);
+  assert.equal(at.second, 0.5);
+  assert.ok(Math.abs(at.minute - 2.5 / 60) < 1e-9);
+  assert.deepEqual(tickProgress(target, target), { second: 1, minute: 1 });
 });
 
 test("announcement names the date when the count is finished", () => {

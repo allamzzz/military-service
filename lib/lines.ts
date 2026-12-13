@@ -1,27 +1,29 @@
+const KEY = "countdown-line";
+
 export const LINES = [
   {
+    id: "left",
+    label: "الوقت الباقي",
+    ar: "الوقت الباقي على نهاية الخدمة العسكرية.",
+    en: "The time left until military service ends.",
+  },
+  {
+    id: "leave",
+    label: "يوم الخروج",
+    ar: "١ يونيو ٢٠٢٧ هو اليوم اللي هخرج فيه من الخدمة.",
+    en: "1 June 2027 is the day I leave service.",
+  },
+  {
     id: "after",
-    label: "الحياة اللي بعدها",
-    ar: "يوم ما أخلّص الخدمة. والحياة اللي بعدها.",
-    en: "The day I finish service. And the life after it.",
+    label: "بعد الخدمة",
+    ar: "لما الخدمة تخلّص، الحياة اللي بعدها تبدأ.",
+    en: "When service ends, the life after it starts.",
   },
   {
-    id: "until",
-    label: "لحد ما ييجي",
-    ar: "لحد ما اليوم ده ييجي.",
-    en: "Until that day arrives.",
-  },
-  {
-    id: "begin",
-    label: "وبعدين أبدأ",
-    ar: "فاضل الوقت ده، وبعدين أبدأ.",
-    en: "This much time left. Then I begin.",
-  },
-  {
-    id: "waiting",
-    label: "اليوم اللي هستناه",
-    ar: "١ يونيو ٢٠٢٧. اليوم اللي هستناه.",
-    en: "1 June 2027. The day I'm waiting for.",
+    id: "count",
+    label: "ليه العدّاد",
+    ar: "العدّاد بيحسب الوقت لحد ما أخلّص الخدمة.",
+    en: "The countdown counts the time until I finish service.",
   },
 ] as const;
 
@@ -33,9 +35,7 @@ export function isLineId(value: string | null): value is LineId {
 
 export function lineById(id: LineId) {
   const line = LINES.find((item) => item.id === id);
-  if (!line) {
-    return LINES[0];
-  }
+  if (!line) return LINES[0];
   return line;
 }
 
@@ -49,11 +49,19 @@ export function subscribeLine(listener: () => void) {
 }
 
 export function readLine(): LineId {
-  const saved = window.localStorage.getItem("sheet-line");
-  return isLineId(saved) ? saved : "after";
+  try {
+    const saved = window.localStorage.getItem(KEY);
+    return isLineId(saved) ? saved : "left";
+  } catch {
+    return "left";
+  }
 }
 
 export function chooseLine(id: LineId) {
-  window.localStorage.setItem("sheet-line", id);
+  try {
+    window.localStorage.setItem(KEY, id);
+  } catch {
+    // The page still switches the sentence for this visit.
+  }
   lineListeners.forEach((listener) => listener());
 }

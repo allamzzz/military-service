@@ -1,5 +1,5 @@
-import { ResultSheet } from "@/components/result-sheet";
+import { Gallery } from "@/components/gallery";
 
 export default function Home() {
-  return <ResultSheet />;
+  return <Gallery />;
 }

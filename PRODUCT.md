@@ -30,13 +30,13 @@ He opens it on his own phone or laptop, whenever he wants the wait to become a n
 
 - Countdown target: 1 June 2027, local to Africa/Cairo.
 - Units shown: days, hours, minutes, seconds, updating live.
-- Copy: one sentence about finishing service and what comes after, in Arabic and English. His name is not shown.
+- Copy: a plain heading, "time left until service ends", plus one chosen sentence in Arabic and English. The sentences say the time left, the day he leaves, the life after service, or what the countdown is counting. His name is not shown.
 - No military insignia, flags, ranks, or unit marks. The subject is the date and the wait, not the institution.
 - No login, no database, no sharing tools.
 
 ## Brand Commitments
 
-Voice is direct and personal, Arabic first with English beside it. The countdown is the foundation. The sentence about release sits around it, and does not replace it.
+Voice is direct and personal, Arabic first with English beside it. The countdown is the foundation. The heading says what the number is. The chosen sentence sits around it, and does not replace it.
 
 ## Evidence on Hand
 
