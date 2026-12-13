@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T10:25:00Z",
+  "title": "Design System: لسه في الشدة",
+  "extensions": {
+    "colorMeta": {
+      "lit": {
+        "role": "primary",
+        "displayName": "LED Red",
+        "canonical": "oklch(65.3% 0.233 29.6)",
+        "tonalRamp": [
+          "oklch(15% 0.061 29.6)",
+          "oklch(26.4% 0.107 29.6)",
+          "oklch(37.9% 0.154 29.6)",
+          "oklch(49.3% 0.200 29.6)",
+          "oklch(60.7% 0.233 29.6)",
+          "oklch(72.1% 0.174 29.6)",
+          "oklch(83.6% 0.091 29.6)",
+          "oklch(95% 0.025 29.6)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Ember Focus",
+        "canonical": "oklch(83.2% 0.093 28.1)",
+        "tonalRamp": [
+          "oklch(15% 0.061 28.1)",
+          "oklch(26.4% 0.093 28.1)",
+          "oklch(37.9% 0.093 28.1)",
+          "oklch(49.3% 0.093 28.1)",
+          "oklch(60.7% 0.093 28.1)",
+          "oklch(72.1% 0.093 28.1)",
+          "oklch(83.6% 0.091 28.1)",
+          "oklch(95% 0.025 28.1)"
+        ]
+      },
+      "edge": {
+        "role": "primary",
+        "displayName": "Resting Edge",
+        "canonical": "oklch(38.6% 0.084 27.7)",
+        "tonalRamp": [
+          "oklch(15% 0.061 27.7)",
+          "oklch(26.4% 0.084 27.7)",
+          "oklch(37.9% 0.084 27.7)",
+          "oklch(49.3% 0.084 27.7)",
+          "oklch(60.7% 0.084 27.7)",
+          "oklch(72.1% 0.084 27.7)",
+          "oklch(83.6% 0.084 27.7)",
+          "oklch(95% 0.025 27.7)"
+        ]
+      },
+      "room": {
+        "role": "neutral",
+        "displayName": "Matte Room",
+        "canonical": "oklch(14.3% 0.023 7.8)",
+        "tonalRamp": [
+          "oklch(15% 0.023 7.8)",
+          "oklch(26.4% 0.023 7.8)",
+          "oklch(37.9% 0.023 7.8)",
+          "oklch(49.3% 0.023 7.8)",
+          "oklch(60.7% 0.023 7.8)",
+          "oklch(72.1% 0.023 7.8)",
+          "oklch(83.6% 0.023 7.8)",
+          "oklch(95% 0.023 7.8)"
+        ]
+      },
+      "pool": {
+        "role": "neutral",
+        "displayName": "Red Pool",
+        "canonical": "oklch(21.9% 0.040 15.6)",
+        "tonalRamp": [
+          "oklch(15% 0.040 15.6)",
+          "oklch(26.4% 0.040 15.6)",
+          "oklch(37.9% 0.040 15.6)",
+          "oklch(49.3% 0.040 15.6)",
+          "oklch(60.7% 0.040 15.6)",
+          "oklch(72.1% 0.040 15.6)",
+          "oklch(83.6% 0.040 15.6)",
+          "oklch(95% 0.025 15.6)"
+        ]
+      },
+      "housing": {
+        "role": "neutral",
+        "displayName": "Housing",
+        "canonical": "oklch(17.9% 0.028 12.2)",
+        "tonalRamp": [
+          "oklch(15% 0.028 12.2)",
+          "oklch(26.4% 0.028 12.2)",
+          "oklch(37.9% 0.028 12.2)",
+          "oklch(49.3% 0.028 12.2)",
+          "oklch(60.7% 0.028 12.2)",
+          "oklch(72.1% 0.028 12.2)",
+          "oklch(83.6% 0.028 12.2)",
+          "oklch(95% 0.025 12.2)"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "oklch(94.7% 0.014 46.2)",
+        "tonalRamp": [
+          "oklch(15% 0.014 46.2)",
+          "oklch(26.4% 0.014 46.2)",
+          "oklch(37.9% 0.014 46.2)",
+          "oklch(49.3% 0.014 46.2)",
+          "oklch(60.7% 0.014 46.2)",
+          "oklch(72.1% 0.014 46.2)",
+          "oklch(83.6% 0.014 46.2)",
+          "oklch(95% 0.014 46.2)"
+        ]
+      },
+      "bone-dim": {
+        "role": "neutral",
+        "displayName": "Dim Bone",
+        "canonical": "oklch(84.5% 0.038 34.3)",
+        "tonalRamp": [
+          "oklch(15% 0.038 34.3)",
+          "oklch(26.4% 0.038 34.3)",
+          "oklch(37.9% 0.038 34.3)",
+          "oklch(49.3% 0.038 34.3)",
+          "oklch(60.7% 0.038 34.3)",
+          "oklch(72.1% 0.038 34.3)",
+          "oklch(83.6% 0.038 34.3)",
+          "oklch(95% 0.025 34.3)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "LED Ink",
+        "canonical": "oklch(16.1% 0.035 25.6)",
+        "tonalRamp": [
+          "oklch(15% 0.035 25.6)",
+          "oklch(26.4% 0.035 25.6)",
+          "oklch(37.9% 0.035 25.6)",
+          "oklch(49.3% 0.035 25.6)",
+          "oklch(60.7% 0.035 25.6)",
+          "oklch(72.1% 0.035 25.6)",
+          "oklch(83.6% 0.035 25.6)",
+          "oklch(95% 0.025 25.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The Arabic sentence, centered, measure 38rem, in bone."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The English line under the sentence, same measure, in dim bone."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The date. Inherited root size, weight 600, dim bone."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Choice pills."
+      },
+      "unit": {
+        "displayName": "Unit",
+        "purpose": "The Arabic unit under a digit group, in bone."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "The English unit under the Arabic unit, in dim bone."
+      }
+    },
+    "shadows": [
+      {
+        "name": "housing-drop",
+        "value": "0 22px 48px rgba(0, 0, 0, 0.48)",
+        "purpose": "The slab in the dark room."
+      },
+      {
+        "name": "housing-inset",
+        "value": "inset 0 1px 0 rgba(255, 90, 70, 0.12)",
+        "purpose": "A faint red lip along the top edge of the housing."
+      },
+      {
+        "name": "segment-glow",
+        "value": "drop-shadow(0 0 3px rgba(255, 50, 36, 0.72))",
+        "purpose": "A lit segment at rest."
+      },
+      {
+        "name": "colon-glow",
+        "value": "0 0 6px rgba(255, 50, 36, 0.8)",
+        "purpose": "Each colon dot."
+      },
+      {
+        "name": "ignition",
+        "value": "brightness(2.4) drop-shadow(0 0 8px rgba(255, 70, 50, 0.95))",
+        "purpose": "Opening frame of the 180ms ease-out flare when a segment turns on. The segment then holds segment-glow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ignite",
+        "value": "180ms ease-out",
+        "purpose": "A newly lit segment flares, then holds the resting glow."
+      },
+      {
+        "name": "blink",
+        "value": "1s steps(1, end)",
+        "purpose": "The colon blinks once a second, stepping to opacity 0.18."
+      },
+      {
+        "name": "power-fault",
+        "value": "1s steps(1, end)",
+        "purpose": "When the clock cannot be read, the housing steps to opacity 0.45. Reduced motion leaves it steady."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Room",
+      "kind": "custom",
+      "description": "The matte ground and the red pool behind the clock.",
+      "html": "<div class=\"ds-room\"></div>",
+      "css": ".ds-room { min-height: 16rem; background: radial-gradient(ellipse at 50% 42%, #2a1214 0%, var(--room, #120608) 58%); }"
+    },
+    {
+      "name": "Clock Housing",
+      "kind": "card",
+      "refersTo": "clock-housing",
+      "description": "The single slab that holds the day digits and the hour row.",
+      "html": "<div class=\"ds-housing\"><p class=\"ds-housing-ar\">يوم</p><p class=\"ds-housing-en\" lang=\"en\">days</p></div>",
+      "css": ".ds-housing { width: min(100%, 46rem); padding: 1.35rem 1rem 1.15rem; background: var(--housing, #1c0c0e); border-radius: 1.35rem; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 90, 70, 0.12); text-align: center; } .ds-housing-ar { margin: 0; color: var(--bone, #f6ebe6); font-family: \"Noto Sans Arabic\", sans-serif; font-size: 0.95rem; font-weight: 700; } .ds-housing-en { margin: 0; color: var(--bone-dim, #e4c4bc); font-family: \"Noto Sans Arabic\", sans-serif; font-size: 0.75rem; font-weight: 400; } .ds-housing.is-error { animation: ds-power-fault 1s steps(1, end) infinite; } @keyframes ds-power-fault { 50% { opacity: 0.45; } } @media (prefers-reduced-motion: reduce) { .ds-housing.is-error { animation: none; } }"
+    },
+    {
+      "name": "Day Digit",
+      "kind": "custom",
+      "refersTo": "digit-days",
+      "description": "A seven-segment mask. Lit and unlit segments share LED Red; unlit is opacity 0.14.",
+      "html": "<svg class=\"ds-digit\" viewBox=\"0 0 48 84\" aria-hidden=\"true\"><polygon class=\"ds-seg-on\" points=\"11,4 37,4 41,8 37,12 11,12 7,8\"></polygon><polygon class=\"ds-seg-on\" points=\"40,11 44,15 44,35 40,39 36,35 36,15\"></polygon><polygon class=\"ds-seg-off\" points=\"40,45 44,49 44,69 40,73 36,69 36,49\"></polygon><polygon class=\"ds-seg-on\" points=\"11,72 37,72 41,76 37,80 11,80 7,76\"></polygon><polygon class=\"ds-seg-on\" points=\"8,45 12,49 12,69 8,73 4,69 4,49\"></polygon><polygon class=\"ds-seg-off\" points=\"8,11 12,15 12,35 8,39 4,35 4,15\"></polygon><polygon class=\"ds-seg-on\" points=\"11,38 37,38 41,42 37,46 11,46 7,42\"></polygon></svg>",
+      "css": ".ds-digit { display: block; width: min(16vw, 5.4rem); height: auto; } .ds-seg-off { fill: var(--lit, #ff3a2a); opacity: 0.14; } .ds-seg-on { fill: var(--lit, #ff3a2a); filter: drop-shadow(0 0 3px rgba(255, 50, 36, 0.72)); animation: ds-ignite 180ms ease-out; } @keyframes ds-ignite { from { filter: brightness(2.4) drop-shadow(0 0 8px rgba(255, 70, 50, 0.95)); } to { filter: drop-shadow(0 0 5px rgba(255, 50, 36, 0.8)); } } @media (prefers-reduced-motion: reduce) { .ds-seg-on { animation: none; } }"
+    },
+    {
+      "name": "Colon",
+      "kind": "custom",
+      "refersTo": "colon-dot",
+      "description": "Two LED dots that blink once a second while the clock is running.",
+      "html": "<span class=\"ds-colon\"><i></i><i></i></span>",
+      "css": ".ds-colon { display: flex; flex-direction: column; justify-content: center; gap: 0.55rem; width: 0.7rem; height: calc(min(9vw, 2.7rem) * 1.75); animation: ds-blink 1s steps(1, end) infinite; } .ds-colon i { display: block; width: 0.42rem; height: 0.42rem; margin-inline: auto; background: var(--lit, #ff3a2a); border-radius: 50%; box-shadow: 0 0 6px rgba(255, 50, 36, 0.8); } @keyframes ds-blink { 50% { opacity: 0.18; } } @media (max-width: 720px) { .ds-colon { width: 0.45rem; gap: 0.4rem; } .ds-colon i { width: 0.32rem; height: 0.32rem; } } @media (prefers-reduced-motion: reduce) { .ds-colon { animation: none; } }"
+    },
+    {
+      "name": "Choice",
+      "kind": "button",
+      "refersTo": "button-choice",
+      "description": "A quiet pill for one of the four sentences.",
+      "html": "<button class=\"ds-choice\" type=\"button\" dir=\"rtl\" lang=\"ar\">لسه في الشدة</button>",
+      "css": ".ds-choice { font-family: \"Noto Sans Arabic\", sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--bone-dim, #e4c4bc); cursor: pointer; background: transparent; border: 1px solid #6a302a; border-radius: 999px; padding: 0.38rem 0.75rem; } .ds-choice:hover { color: var(--bone, #f6ebe6); border-color: var(--lit, #ff3a2a); } .ds-choice:focus-visible { outline: 2px solid var(--focus, #ffb1a6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Choice Pressed",
+      "kind": "button",
+      "refersTo": "button-choice-pressed",
+      "description": "The selected sentence, filled with LED Red and ink text.",
+      "html": "<button class=\"ds-choice-pressed\" type=\"button\" dir=\"rtl\" lang=\"ar\" aria-pressed=\"true\">الباب قرب</button>",
+      "css": ".ds-choice-pressed { font-family: \"Noto Sans Arabic\", sans-serif; font-size: 0.95rem; font-weight: 600; color: #1a0706; cursor: pointer; background: var(--lit, #ff3a2a); border: 1px solid var(--lit, #ff3a2a); border-radius: 999px; padding: 0.38rem 0.75rem; } .ds-choice-pressed:focus-visible { outline: 2px solid var(--focus, #ffb1a6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Sentence",
+      "kind": "custom",
+      "description": "The Arabic sentence in bone, with the English line in dim bone beneath it.",
+      "html": "<div class=\"ds-sentence\"><h1 class=\"ds-sentence-ar\" dir=\"rtl\" lang=\"ar\">لسه في الشدة. بس خلاص قربت أطلع.</h1><p class=\"ds-sentence-en\" dir=\"ltr\" lang=\"en\">Still in the hardship. But I'm close to getting out.</p></div>",
+      "css": ".ds-sentence { max-width: 38rem; text-align: center; } .ds-sentence-ar { margin: 0; color: var(--bone, #f6ebe6); font-family: \"Noto Sans Arabic\", sans-serif; font-size: clamp(1.45rem, 3.2vw, 2.15rem); font-weight: 700; line-height: 1.55; } .ds-sentence-en { margin: 0.2rem 0 0; color: var(--bone-dim, #e4c4bc); font-family: \"Noto Sans Arabic\", sans-serif; font-size: clamp(1rem, 1.8vw, 1.2rem); font-weight: 400; line-height: 1.45; }"
+    },
+    {
+      "name": "Date",
+      "kind": "custom",
+      "description": "The Arabic date and the English date, dim bone, split by a middle dot.",
+      "html": "<p class=\"ds-date\"><span dir=\"rtl\" lang=\"ar\">١ يونيو ٢٠٢٧</span><span aria-hidden=\"true\">·</span><span dir=\"ltr\" lang=\"en\">1 June 2027</span></p>",
+      "css": ".ds-date { display: flex; gap: 0.45rem; justify-content: center; margin: 0; color: var(--bone-dim, #e4c4bc); font-family: \"Noto Sans Arabic\", sans-serif; font-size: 1rem; font-weight: 600; } .ds-date span { unicode-bidi: isolate; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Seven-Segment Night Clock",
+    "overview": "A matte near-black room with one housing in it. The clock is the light: LED red segments for the time still left, the same red held faint on every unlit segment, and bone text warmed by that red. Arabic is the voice. English sits beside it, smaller and dimmer, in the same face.\n\nThe page is a single private surface. One housing carries three large day digits, then hours, minutes, and seconds, with a colon that blinks once a second. A segment that turns on ignites for 180ms. Under the housing sit the chosen sentence, its English line, the date, and four pill choices. The chosen sentence is bone. The LED stays on the digits, the colon, a pressed choice, and the text selection.\n\nReduced motion holds the colon steady and skips the ignition flare and the error flicker.",
+    "keyCharacteristics": [
+      "Matte room ground with a single red pool of light behind one housing",
+      "One LED red for lit segments, the colon, a pressed choice, and text selection",
+      "Unlit segments keep that red at opacity 0.14",
+      "Bone and dim bone, both tinted from the red",
+      "Noto Sans Arabic, Arabic first, English beside it",
+      "Seven-segment masks for the countdown; type for the sentence, the date, and the choices",
+      "Colon blinks once a second; a new segment ignites for 180ms unless motion is reduced"
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Lit segments, the colon, a pressed choice, text selection, and a hovered choice edge all use LED Red. The room keeps a single accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Faint Segment Rule",
+        "body": "An unlit segment is LED Red at opacity 0.14. It stays drawn, in that same pigment.",
+        "section": "colors"
+      },
+      {
+        "name": "The Arabic First Rule",
+        "body": "The document is Arabic and RTL. The Arabic line is bone and heavier. The English line follows in dim bone, LTR, in the same family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Drawn Digit Rule",
+        "body": "Days, hours, minutes, and seconds are seven-segment SVG masks.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Housing Rule",
+        "body": "The countdown lives in one slab: large days, then hours, minutes, and seconds.",
+        "section": "layout"
+      },
+      {
+        "name": "The Face Reads Left to Right Rule",
+        "body": "The page is Arabic, RTL. The digit face is LTR, so days, hours, minutes, and seconds run left to right.",
+        "section": "layout"
+      },
+      {
+        "name": "The Room Light Rule",
+        "body": "Depth comes from the dark ground, the red pool, and the LED glow. The housing shadow is a soft black drop with a faint red inset lip.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Mask Rule",
+        "body": "A digit is an SVG of seven polygons in a 48×84 viewBox. Lit and unlit are fill states of those polygons, sharing LED Red.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Ignition Rule",
+        "body": "A segment that turns on flares for 180ms ease-out, then holds the resting glow. The colon blinks once a second, stepping to opacity 0.18. Reduced motion removes the flare, the blink, and the error flicker, and the colon stays lit.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do light segments, the colon, a pressed choice, selection, and a hovered choice edge with LED Red (#ff3a2a).",
+      "Do keep unlit segments drawn in that same red at opacity 0.14.",
+      "Do set every line in Noto Sans Arabic, Arabic first in bone (#f6ebe6), English beside it in dim bone (#e4c4bc).",
+      "Do draw the countdown as seven-segment masks: days at min(16vw, 5.4rem), hours, minutes, and seconds at min(9vw, 2.7rem).",
+      "Do blink the colon once a second and ignite a newly lit segment for 180ms ease-out.",
+      "Do leave the colon steady and skip the flare and the error flicker when reduced motion is requested.",
+      "Do mark focus with a 2px #ffb1a6 outline, offset 3px.",
+      "Do fill a pressed choice and text selection with LED Red and set that text to LED Ink (#1a0706).",
+      "Do keep the ground the matte room (#120608), with the red pool (#2a1214) behind the housing."
+    ],
+    "donts": [
+      "Don't add a second accent or a gallery of skins.",
+      "Don't paint unlit segments in another hue. Faintness is opacity on LED Red.",
+      "Don't set the countdown in a display typeface. The digits are seven-segment masks.",
+      "Don't break the time out of its one housing into a row of equal panels.",
+      "Don't put military insignia, flags, ranks, or unit marks on the surface.",
+      "Don't put a personal name on the surface.",
+      "Don't fill the sentence with LED Red. The sentence stays bone."
+    ]
+  }
+}
