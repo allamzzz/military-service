@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
@@ -20,9 +21,15 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const clothImage = {
+    "--cloth-image": `url("${assetBase}/air-cloth.png")`,
+  } as CSSProperties;
+
   return (
-    <html lang="ar" dir="rtl" className={`${arabic.variable} h-full`}>
+    <html lang="ar" dir="rtl" className={`${arabic.variable} h-full`} style={clothImage}>
       <body className="min-h-full">{children}</body>
     </html>
   );
