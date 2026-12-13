@@ -2,28 +2,28 @@ const KEY = "countdown-line";
 
 export const LINES = [
   {
-    id: "left",
-    label: "الوقت الباقي",
-    ar: "الوقت الباقي على نهاية الخدمة العسكرية.",
-    en: "The time left until military service ends.",
+    id: "still",
+    label: "لسه في الشدة",
+    ar: "لسه في الشدة. بس خلاص قربت أطلع.",
+    en: "Still in the hardship. But I'm close to getting out.",
   },
   {
-    id: "leave",
-    label: "يوم الخروج",
-    ar: "١ يونيو ٢٠٢٧ هو اليوم اللي هخرج فيه من الخدمة.",
-    en: "1 June 2027 is the day I leave service.",
+    id: "door",
+    label: "الباب قرب",
+    ar: "الخدمة لسه ضاغطة عليا، بس الباب بقى قريب.",
+    en: "Service is still pressing on me, but the door is close now.",
   },
   {
-    id: "after",
-    label: "بعد الخدمة",
-    ar: "لما الخدمة تخلّص، الحياة اللي بعدها تبدأ.",
-    en: "When service ends, the life after it starts.",
+    id: "end",
+    label: "آخر الضيق",
+    ar: "الضيق ده له آخر، وآخره ١ يونيو ٢٠٢٧.",
+    en: "This tightness has an end, and that end is 1 June 2027.",
   },
   {
-    id: "count",
-    label: "ليه العدّاد",
-    ar: "العدّاد بيحسب الوقت لحد ما أخلّص الخدمة.",
-    en: "The countdown counts the time until I finish service.",
+    id: "breath",
+    label: "النفس يرجع",
+    ar: "بعد ما أطلع، النفس يرجع.",
+    en: "After I get out, I can breathe again.",
   },
 ] as const;
 
@@ -51,9 +51,9 @@ export function subscribeLine(listener: () => void) {
 export function readLine(): LineId {
   try {
     const saved = window.localStorage.getItem(KEY);
-    return isLineId(saved) ? saved : "left";
+    return isLineId(saved) ? saved : "still";
   } catch {
-    return "left";
+    return "still";
   }
 }
 
@@ -61,7 +61,7 @@ export function chooseLine(id: LineId) {
   try {
     window.localStorage.setItem(KEY, id);
   } catch {
-    // The page still switches the sentence for this visit.
+    // The sentence still changes for this visit.
   }
   lineListeners.forEach((listener) => listener());
 }

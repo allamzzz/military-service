@@ -16,7 +16,7 @@ One person: the owner, checking alone. He opens the page to see how long remains
 
 ## Product Purpose
 
-A private landing page whose job is a live countdown to 1 June 2027, the day he finishes military service. Success is knowing, in one glance, the days, hours, minutes, and seconds left, and reading one sentence about that ending and the life after it.
+A private landing page whose job is a live countdown to 1 June 2027, the day he finishes military service. Success is knowing, in one glance, the days, hours, minutes, and seconds left, and reading that the hardship is still on him and that getting out is close.
 
 ## Positioning
 
@@ -30,22 +30,22 @@ He opens it on his own phone or laptop, whenever he wants the wait to become a n
 
 - Countdown target: 1 June 2027, local to Africa/Cairo.
 - Units shown: days, hours, minutes, seconds, updating live.
-- Copy: a plain heading, "time left until service ends", plus one chosen sentence in Arabic and English. The sentences say the time left, the day he leaves, the life after service, or what the countdown is counting. His name is not shown.
+- Copy: the hardship is still on him, and getting out is close. He can switch among four sentences. The default is "لسه في الشدة. بس خلاص قربت أطلع." His name is not shown.
 - No military insignia, flags, ranks, or unit marks. The subject is the date and the wait, not the institution.
 - No login, no database, no sharing tools.
 
 ## Brand Commitments
 
-Voice is direct and personal, Arabic first with English beside it. The countdown is the foundation. The heading says what the number is. The chosen sentence sits around it, and does not replace it.
+Voice is direct and personal, Arabic first with English beside it. The countdown is the foundation. The sentence carries the hardship and how close getting out feels, and does not replace the number.
 
 ## Evidence on Hand
 
-The only confirmed fact is the date: 1 June 2027. There is no name, photo, unit, or written sentence yet. Future work must not invent a personal name, a unit, or a discharge document.
+The confirmed date is 1 June 2027. The sentences are his own wording: the hardship, the tightness, and being close to getting out. There is no name, photo, or unit. Future work must not invent a personal name, a unit, or a discharge document.
 
 ## Product Principles
 
 - The number is the page. Hierarchy starts with time remaining.
-- The sentence names the ending and the life after, in both languages.
+- The sentence names the hardship and how close getting out is, in both languages.
 - The page is private. It does not perform for a crowd.
 - The date stays exact. Cairo local time, 1 June 2027.
 - Institutional military symbols stay off the page.
